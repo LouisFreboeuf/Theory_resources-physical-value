@@ -1,0 +1,29 @@
+Chemical exergy of coal (≈ C): Szargut reference reaction (CSV export of workbook 'Coal_exergy_chart-data.xlsx')
+"b°ch(C) = b°ch(CO₂) − b°ch(O₂) − Δr,f G°(CO₂), with b°ch(g) = −RT° ln x_g for the reference species g (CO₂, O₂) in air"
+
+"Inputs (Szargut 1988 reference environment, as applied in CEENE)"
+Quantity,Symbol,Value,Unit
+Gas constant,R,8.314,J mol⁻¹ K⁻¹
+Standard temperature,T°,298.15,K
+Mole fraction of CO₂ in air,x_CO₂,0.00033,mol/mol
+Mole fraction of O₂ in air,x_O₂,0.2016,mol/mol
+Gibbs free energy of formation of CO₂,"Δr,f G°(CO₂)",-394.36,kJ/mol
+Enthalpy of formation of C(graphite),ΔH°f(C),0,kJ/mol
+Molar mass of carbon,M_C,12.011,g/mol
+
+"Since ΔH°f(C) = 0, ΔG°f(C) = −T°ΔS°f(C): the formation term of the element is purely entropic."
+
+Computed values (formulas of the workbook shown in brackets)
+Quantity,Symbol,Value (live-formula result [formula]),Unit
+RT°,RT°,2.4788 [=D7*D8/1000],kJ/mol
+Exergy of the reference species CO₂ (trace in air),b°ch(CO₂),19.87 [=-D19*LN(D9)],kJ/mol
+Exergy of the reference species O₂ (abundant),b°ch(O₂),3.97 [=-D19*LN(D10)],kJ/mol
+Chemical exergy of coal (≈ C),b°ch(C),410.26 [=D20-D21-D11],kJ/mol
+Chemical exergy of coal per unit mass,b°ch(C) / M_C,34.16 [=D22/D13],MJ/kg
+
+"Chart A data - decomposition of b°ch(C) (kJ/mol), as plotted on the defense slide"
+Term,Value (kJ/mol)
+"−Δr,f G°(CO₂): instrumental value (combustion work)",394.36 [=-D11]
+b°ch(CO₂): scarcity of the reference species (CO₂ trace in air),19.87 [=D20]
+−b°ch(O₂): O₂ abundant in air,-3.97 [=-D21]
+b°ch(C): chemical exergy of coal = total,410.26 [=D22]

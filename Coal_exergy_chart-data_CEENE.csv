@@ -1,0 +1,7 @@
+"Coal in practice: b_ch ≈ β × GCV (CEENE, ecoinvent reference flows) (CSV export of workbook 'Coal_exergy_chart-data.xlsx')"
+β from the elemental composition (Szargut; Bösch et al. 2007 for coals) - Chart B data on the defense slide
+
+Reference flow,β,GCV (MJ/kg),b_ch = β × GCV (MJ/kg) [formula],CEENE X (MJ_ex/kg)
+"coal, hard, in ground",1.03,19.1,19.67 [=C6*D6],19.7
+"coal, brown, in ground",1.04,9.9,10.30 [=C7*D7],10.3
+"peat, in ground",1.031,9.9,10.21 [=C8*D8],10.21
