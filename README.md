@@ -13,6 +13,7 @@ This repository corresponds to **Online Resource 4** of the article. It contains
 | `3_Results_Fig-4-5_chemical-exergy-foundations.ipynb` | Calculation of standard reference species chemical exergy across ten configurations (O2, Si, Al, H2); produces Figs. 4 and 5 |
 | `3_Results_Statistica-Entropy-visualisation.ipynb` | Visualisation of statistical entropy applied to resource flow mixtures |
 | `4_Discussion_Calculs-CExD.ipynb` | Cumulative Exergy Demand (CExD) calculations discussed in the article |
+| `fig3.tex` | TikZ source of Fig. 3 (hierarchy of RA metrics from the Gibbs free energy of mixing, with assumptions A1–A7 and options O1–O2); compile with LuaLaTeX or XeLaTeX |
 | `Fig4.*`, `Fig5.*` | Publication figures (EPS, PDF, SVG, TIFF) |
 
 ## Data and software availability statement
