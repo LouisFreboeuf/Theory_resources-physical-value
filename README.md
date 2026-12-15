@@ -15,6 +15,7 @@ This repository corresponds to **Online Resource 4** of the article. It contains
 | `5_Didactic_Al2O3-chemical-exergy-paths.ipynb` | Didactic recomputation of the chemical exergy of Al2O3 along several routes (reference reaction, formation from elements, kaolinite reference), with the ΔG, ΔH and TΔS of every step between elements, resource, reference species and dead state |
 | `4_Discussion_Calculs-CExD.ipynb` | Cumulative Exergy Demand (CExD) calculations discussed in the article |
 | `fig3.tex` | TikZ source of Fig. 3 (hierarchy of RA metrics from the Gibbs free energy of mixing, with assumptions A1–A7 and options O1–O2); compile with LuaLaTeX or XeLaTeX |
+| `slides/` | Exergy defence slide (Al₂O₃ paths back to the environment), with its preview image |
 | `Fig4.*`, `Fig5.*` | Publication figures (EPS, PDF, SVG, TIFF) |
 
 ## Data and software availability statement
