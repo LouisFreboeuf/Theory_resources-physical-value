@@ -1,0 +1,225 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usepackage{array}
+
+% Use a system font (requires LuaLaTeX/XeLaTeX)
+\usepackage{fontspec}
+
+% Lucida Console (and many mono fonts) don't provide true bold/italic.
+% These AutoFake* options prevent "font shape ... undefined" warnings.
+\IfFontExistsTF{Lucida Console}{
+  \setmainfont{Lucida Console}[AutoFakeBold=2.0, AutoFakeSlant=0.2]
+  \setsansfont{Lucida Console}[AutoFakeBold=2.0, AutoFakeSlant=0.2]
+  \setmonofont{Lucida Console}[AutoFakeBold=2.0, AutoFakeSlant=0.2]
+}{
+  % Fallback if Lucida Console isn't available on the TeX system
+  \setmainfont{Latin Modern Mono}[AutoFakeBold=2.0, AutoFakeSlant=0.2]
+  \setsansfont{Latin Modern Sans}
+  \setmonofont{Latin Modern Mono}[AutoFakeBold=2.0, AutoFakeSlant=0.2]
+}
+\renewcommand{\familydefault}{\ttdefault}
+\usetikzlibrary{positioning,arrows.meta,shadows.blur,backgrounds,fit,calc}
+
+\definecolor{okblue}{RGB}{0, 114, 178}
+\definecolor{okgreen}{RGB}{0, 158, 115}
+\definecolor{okyell}{RGB}{240, 228, 66}
+\definecolor{oksky}{RGB}{86, 180, 233}
+
+\begin{document}
+\begin{tikzpicture}[
+    >=Latex,
+    node distance=10mm and 12mm,
+    every node/.style={align=center},
+    % --- STYLES ---
+    core/.style={draw, rounded corners, fill=oksky!15, text width=8cm, inner sep=5mm, font=\normalsize, blur shadow={shadow blur steps=5}},
+    der/.style={draw, rounded corners, fill=okyell!15, text width=7.5cm, inner sep=4mm, font=\small},
+    spec/.style={draw, rounded corners, fill=okgreen!15, text width=7cm, inner sep=3mm, font=\small},
+    legend/.style={draw, rounded corners, fill=white, text width=18cm, inner sep=5mm, font=\small, align=left},
+    conn/.style={->, >=Stealth, thick},
+    link/.style={->, >=Stealth, thick, red!60, dashed, line width=1.2pt}
+]
+
+% ==============================================
+% LEVEL 1: THERMODYNAMIC ROOTS
+% ==============================================
+\node[core] (root) {
+    \textbf{Gibbs Free Energy Change in a Reaction of Formation}
+    \(\sum_r\nu_r\to\sum_p\nu_p\)
+    \[ \Delta G_{rf} = \Delta G_{rf}^\circ + RT \ln\left(\tfrac{\prod_p a_p^{\nu_p}}{\prod_r a_r^{\nu_r}}\right) \]
+    \textbf{At equilibrium:}
+    \[ \Delta G_{rf}^\circ = -RT \ln\left(\tfrac{\prod_p a_p^{\nu_p}}{\prod_r a_r^{\nu_r}}\right) = \sum_p \nu_p g^\circ_p - \sum_r \nu_r g^\circ_r \]
+};
+
+\node[spec, right=22mm of root] (rootx) {
+    \textbf{Environment Free Energy (total chemical exergy) Change (A1)} \\
+    \vspace{1.5mm}
+    with reaction: \(\sum_r\nu_r\to\sum_p\nu_p\)
+    \[ \Delta B_{rf}^\circ = \sum_p |\nu_p| b^\circ_p - \sum_r |\nu_r| b^\circ_r = \Delta G_{rf}^\circ\]
+    \textbf{De Meester et al. (2006):}
+    % CORRECTED (Helbig): ERS used (reactants) enter with a minus sign,
+    % ERS created (products) with a plus sign, consistent with Eq. (3.5)
+    % and with the rearranged form below (nu_k > 0 for used ERS).
+    \begin{align*}
+        \Delta G_{rf}^\circ &= b_{ch,j}^\circ - \sum_{k(\text{used})} |\nu_k| b^\circ_{ch,k} + \sum_{k(\text{created})} |\nu_k| b^\circ_{ch,k} \\[2pt]
+        \Rightarrow b_{ch,j}^\circ &= \Delta_{rf}G^\circ + \sum_k \nu_k b^\circ_{ch,k}
+    \end{align*}
+};
+
+\draw[conn] (root) -- (rootx);
+
+% ==============================================
+% LEVEL 2: RESOURCE TREATMENT BRANCHES
+% ==============================================
+\node[der, below=28mm of root, xshift=-58mm] (case1) {
+    \textbf{Case 1: Resource $j \in K$}
+    (Belongs to an environmental compartment)
+
+    \vspace{1mm}
+    \textbf{Gibbs free energy of mixing of $K$:}
+    \[ \Delta g_{mix,K} = RT \sum_{k,K} x_{k,K} \ln(a_{k,K}) \]
+    \textbf{Minimum work to separate 1 mol of $K$:}
+    \( b^\circ_{ch,k} = -\Delta g_{mix,K} \)
+};
+
+\node[der, below=28mm of rootx, xshift=58mm] (case2) {
+    \textbf{Case 2: Resource $j \notin K$}
+    (Viewed as mixture of target species $i$ in $j$; $i|j$)
+
+    \vspace{1mm}
+    Resource $j$ is represented as an \textbf{ideal mixture} of target species $i$.
+};
+
+\draw[conn] (root.south) -- ++(0,-0.8) -| (case1);
+\draw[conn] (rootx.south) -- ++(0,-0.8) -| (case2);
+
+% ==============================================
+% LEVEL 3: CASE 1 DERIVATIONS (EXERGY) - LEFT COLUMN
+% ==============================================
+\node[spec, below=of case1] (bch_ers) {
+    \textbf{Chemical Exergy of an ERS}
+    \textbf{O1:} Recovery of 1 mol $k$ from infinite reservoir of $K$.
+    % CORRECTED: subscript of b is the species k (not the reservoir K)
+    \[ b^\circ_{ch,k} = \frac{-\Delta g_{mix,k}}{x_{k,K}} = -RT \ln(a_{k,K}) \]
+};
+
+\draw[conn] (case1) -- (bch_ers);
+
+% Assumption branches
+\node[spec, below left=12mm and 10mm of bch_ers, text width=6.2cm] (A2_ex) {
+    \textbf{O1 + A2 (Ideal Gas/Atm. ERS)}
+    $a_{k,K} = x_{k,K}$
+    \[ b^\circ_{ch,k} = -RT \ln(x_{k,K}) \]
+};
+
+\node[spec, below=12mm of bch_ers, text width=6.2cm] (A6_ex) {
+    \textbf{O1 + A2 + A6 (Lithospheric ERS)}
+    $a_{k,K} = x_{k,K} = \frac{n_i^{\text{crust}} c_{i,k} M^{\text{crust}}}{l_{i,k}}$
+    \[ b^\circ_{ch,k} = -RT \ln(x_{k,K}) \]
+};
+
+\node[spec, below right=12mm and 10mm of bch_ers, text width=6.2cm] (A7_ex) {
+    \textbf{O1 + A7 (Seawater ERS)}
+    $a_{k,K} = \gamma_{k,K} x_{k,K}$
+    \[ b^\circ_{ch,k} = -RT \ln(\gamma_{k,K}) - RT\ln(x_{k,K}) \]
+    \vspace{1mm}
+};
+
+\draw[conn] (bch_ers.south) -- ++(0,-0.5) -| (A2_ex);
+\draw[conn] (bch_ers) -- (A6_ex);
+\draw[conn] (bch_ers.south) -- ++(0,-0.5) -| (A7_ex);
+
+% Concentration energy
+\node[spec, right=20mm of case1, text width=6.5cm] (bc) {
+    \textbf{Concentration Energy (O2 + A2 + A3 + A5)}
+    Complete separation of a \textbf{finite} reservoir.
+    \[ b_{c,k} = -\frac{\Delta g_{mix,K}(\text{A2,A3})}{x_{k,K}} \]
+    For binary ideal mixture ($x_{\text{rest},K}=1-x_{k,K}$):
+    \[ b_{c,k} = -RT\left[ \ln(x_{k,K}) + \frac{1 - x_{k,K}}{x_{k,K}} \ln(1 - x_{k,K}) \right] \]
+};
+\draw[conn] (case1) -- (bc);
+
+% ==============================================
+% LEVEL 3: CASE 2 DERIVATIONS (ENTROPY) - RIGHT COLUMN
+% ==============================================
+\node[spec, below=of case2] (se) {
+    \textbf{Statistical Entropy (SE)}
+    \textbf{A4+A5+A2:} Proxy of separation effort in bits.
+    \[ H_{I|j} = -\sum_{i=1}^{n_s} c_{i|j} \log_2(c_{i|j}) \]
+    \[ H_{I|j} = \frac{-\Delta g_{mix,I}(\text{A2,A4,A5})}{k_B T \ln 2} \]
+};
+
+\node[spec, right=20mm of case2, text width=6.5cm] (rse) {
+    \textbf{Relative Statistical Entropy (RSE)}
+    \textbf{A4+A5+A2:} Normalised proxy of effort.
+    \[ H^{rel}_{I|j} = -\sum_{i=1}^{n_s} c_{i|j} \log_{n_{s}}(c_{i|j}) \]
+    \[ H^{rel}_{I|j} = \frac{-\Delta g_{mix,I}(\text{A2,A4,A5})}{k_B T \ln n_{s}} \]
+};
+
+\draw[conn] (case2) -- (se);
+\draw[conn] (case2) -- (rse);
+
+% With Rest Fraction
+\node[spec, below=14mm of se] (seplus) {
+    \textbf{SE + A3 (Rest Fraction)}
+    \[ H_{I|j} = -\sum_{i=1}^{n_s} c_{i|j} \log_2(c_{i|j}) - c_{\text{rest}|j} \log_2(c_{\text{rest}|j}) \]
+    \[ H_{I|j} \propto -g^{mix}_{j}(\text{A2,A3,A4,A5}) \]
+};
+
+\node[spec, below=14mm of rse] (rseplus) {
+    \textbf{RSE + A3 (Rest Fraction)}
+    \begin{align*}
+        H^{rel}_{I|j} = &-\sum_{i=1}^{n_s} c_{i|j} \log_{n_{s}+1}(c_{i|j}) \\ &- c_{\text{rest}|j} \log_{n_{s}+1}(c_{\text{rest}|j}) \\
+        H^{rel}_{I|j} \space \space \space &\propto -g^{mix}_{j}(\text{A2,A3,A4,A5})
+    \end{align*}
+};
+
+\draw[conn] (se) -- (seplus);
+\draw[conn] (rse) -- (rseplus);
+
+% ==============================================
+% EXTERNAL PATHWAY: b^\circ_{ch,k} → De Meester Formula
+% ==============================================
+\draw[link, rounded corners=15pt]
+    (A2_ex.south) -- ++(0,-0.1)
+    (A6_ex.south) -- ++(0,-0.5)
+    (A7_ex.south) -- ++(0,-0.5)
+    (A2_ex.south |- A7_ex.south) -- ++(0,-0.5) -- ++(22,0) |-
+    node[pos=0.44, above, font=\small\itshape, red!70, text width=3cm]
+        {\textbf{$\uparrow$} $b^\circ_{ch,k}$ feed into De Meester formula}
+    ([xshift=-5mm]rootx.south);
+
+% ==============================================
+% NEW ARROW: Case 2 → Gibbs Free Energy Blue Box
+% ==============================================
+\draw[link, rounded corners=15pt]
+    (case2.north) -- ++(0,0.8) -- ++(-15,0) |-
+    node[pos=0, above, font=\small\itshape, red!70, text width=10cm]
+        {\textbf{$\uparrow$} Gibbs free energy change of a reaction of formation from standard reference species can be viewed as a mixture of target species i in a resource involving chemical reactions}
+    ([xshift=2.5mm]root.south);
+
+% ==============================================
+% LEGEND
+% ==============================================
+\node[legend, below=18mm of A6_ex, xshift=5mm] (legendbox) {
+    \begin{tabular}{@{}p{5.5cm} p{5.5cm} p{5.5cm}@{}}
+        \multicolumn{1}{@{}p{5.5cm}}{\textbf{Assumptions}} &
+        \multicolumn{1}{@{}p{5.5cm}}{\textbf{Options}} &
+        \multicolumn{1}{@{}p{5.5cm}}{\textbf{Box Colors}} \\[3pt]
+        \hline
+        \textbf{A1}: Exergy is defined at standard $T^\circ$ \& $P^\circ$: exergy change equals Gibbs free energy change& \textbf{O1}: Recovery of one species from an infinite reservoir of fixed composition &
+        \tikz[baseline=-0.5ex]{\node[draw, rounded corners=1.5pt, fill=oksky!15, minimum width=8mm, minimum height=3.5mm] {};} Thermodynamic roots \\[5pt]
+        \textbf{A2}: Ideal mixture, $a_{k,K}=x_{k,K}$ & \textbf{O2}: Recovery of one species through complete separation of a finite reservoir &
+        \tikz[baseline=-0.5ex]{\node[draw, rounded corners=1.5pt, fill=okyell!15, minimum width=8mm, minimum height=3.5mm] {};} Resource cases \\[5pt]
+        \textbf{A3}: Binary representation: target species + rest fraction & &
+        \tikz[baseline=-0.5ex]{\node[draw, rounded corners=1.5pt, fill=okgreen!15, minimum width=8mm, minimum height=3.5mm] {};} Reviewed metrics \\[5pt]
+        \textbf{A4}: Resources as mixtures of target species & & \\[5pt]
+        % CORRECTED: typo "ass" -> "mass"
+        \textbf{A5}: Use of mass fractions $c_{i|j}$ & & \\[2pt]
+        % ADDED: A6 is used in the Lithospheric ERS box but was missing here
+        \textbf{A6}: Homogeneous non-equilibrium environment (crust of fixed average composition) & & \\[2pt]
+        \textbf{A7}: Pitzer's model for ionic species activity coefficients & & \\[4pt]
+    \end{tabular}
+};
+\end{tikzpicture}
+\end{document}
