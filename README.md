@@ -12,6 +12,7 @@ This repository corresponds to **Online Resource 4** of the article. It contains
 |---|---|
 | `3_Results_Fig-4-5_chemical-exergy-foundations.ipynb` | Calculation of standard reference species chemical exergy across ten configurations (O2, Si, Al, H2); produces Figs. 4 and 5 |
 | `3_Results_Statistica-Entropy-visualisation.ipynb` | Visualisation of statistical entropy applied to resource flow mixtures |
+| `5_Didactic_Al2O3-chemical-exergy-paths.ipynb` | Didactic recomputation of the chemical exergy of Al2O3 along several routes (reference reaction, formation from elements, kaolinite reference), with the ΔG, ΔH and TΔS of every step between elements, resource, reference species and dead state |
 | `4_Discussion_Calculs-CExD.ipynb` | Cumulative Exergy Demand (CExD) calculations discussed in the article |
 | `Fig4.*`, `Fig5.*` | Publication figures (EPS, PDF, SVG, TIFF) |
 
